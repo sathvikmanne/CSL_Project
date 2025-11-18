@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do-List</title>
+    <link rel="stylesheet" type="text/css" href="static/To-Do_List_style.css">
+</head>
+<body>
+    <h1>My To-Do List</h1>
+
+    <!-- Add Task Form -->
+    <form method="POST" action="{{ url_for('add_task') }}">
+        <table>
+            <thead>
+                <tr>
+                    <th>Task name</th>
+                    <th>Status</th>
+                    <th>Assignee</th>
+                    <th>Due Date</th>
+                    <th>Priority</th>
+                    <th>Task type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="text" name="task_name" placeholder="Enter Task Name" id="task"></td>
+                    <td>
+                        <select name="status" id="task">
+                            <option value="Not Started">Not Started</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </td>
+                    <td><input type="text" name="assignee" placeholder="Enter Assignee Name" id="task"></td>
+                    <td><input type="date" name="due_date" id="task"></td>
+                    <td>
+                        <select name="priority" id="task">
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </td>
+                    <td>
+                        <select name="task_type" id="task">
+                            <option value="">Select Type</option>
+                            <option value="Study">Study</option>
+                            <option value="Work">Work</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Others">Others</option>
+                        </select>
+                    </td>
+                    <td><input type="text" name="description" placeholder="Enter Description" id="task"></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="button-container">
+            <button type="submit">Add Task</button>
+        </div>
+    </form>
+
+    <!-- Existing Tasks Table -->
+    <h2>Your Tasks</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Task name</th>
+                <th>Status</th>
+                <th>Assignee</th>
+                <th>Due Date</th>
+                <th>Priority</th>
+                <th>Task type</th>
+                <th>Description</th>
+                <th>Update</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for task in tasks %}
+            <tr>
+                <td>{{ task.task_name }} </td>
+                <td>{{ task.status }}</td>
+                <td>{{ task.assignee }}</td>
+                <td>{{ task.due_date }}</td>
+                <td>{{ task.priority }}</td>
+                <td>{{ task.task_type }}</td>
+                <td>{{ task.description }}</td>
+                <td>
+                    <form method="GET" action="{{ url_for('update_task', task_id=task.id) }}">
+                        <button type="submit">Update</button>
+                    </form>
+                </td>
+                <td>
+                    <form method="POST" action="{{ url_for('delete_task', task_id=task.id) }}">
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Logout Button -->
+    <div class="button-container">
+        <a href="{{url_for('logout')}}">Log-out</a>
+    </div>
+</body>
+<footer>MADE BY MANNE SATHVIK</footer>
+</html>

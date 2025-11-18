@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Page</title>
+    <link rel="stylesheet" type="text/css" href="static/register_style.css">
+</head>
+<body>
+    <h1>WELCOME TO MY PAGE</h1>
+    <p><strong>REGISTER HERE</strong></p>
+    <form method="POST" action="{{ url_for('register') }}">
+        <label>Name</label>
+        <input type="text" name="Name" placeholder="Enter your Name" required>
+        <label>Password</label>
+        <input type="password" name="Password" placeholder="Enter your Password" required>
+        <label>Confirm Password</label>
+        <input type="password" name="Confirm_Password" placeholder="Re-enter your Password" required>
+        <input type="submit" value="Register">
+        <a href="{{ url_for('index') }}"> Login </a>
+    </form>
+</body>
+<footer>MADE BY MANNE SATHVIK</footer>
+</html>

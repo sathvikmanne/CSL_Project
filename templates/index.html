@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+    <link rel="stylesheet" type="text/css" href="static/style.css">
+</head>
+<body>
+    <h1>WELCOME TO MY PAGE</h1>
+    <p><strong>LOG IN</strong></p>
+    <form method="POST" action="{{ url_for('login') }}">
+        <label>Name</label><br>
+        <input type="text" name="Name" placeholder="Enter your Name" required><br>
+        <label>Password</label><br>
+        <input type="password" name="Password" placeholder="Enter your Password" required><br><br>
+        <input type="submit" value="Submit">
+        <a href="{{ url_for('register') }}"> Register </a>
+    </form>
+</body>
+<footer>MADE BY MANNE SATHVIK</footer>
+</html>

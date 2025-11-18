@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HOME PAGE</title>
+    <link rel="stylesheet" type="text/css" href="static/home_page_style.css">
+</head>
+<body>
+    <h1>WELCOME TO HOME PAGE</h1>
+    <p>You have successfully logged in.</p>
+    <div>
+        <a href="{{ url_for('todo') }}"> To-Do-List </a>
+    </div>
+    <div>
+        <a href="{{ url_for('logout') }}">Log-out</a>
+    </div>
+</body>
+<footer>MADE BY MANNE SATHVIK</footer>
+</html>
