@@ -125,33 +125,30 @@ def delete_task(task_id):
     return redirect(url_for("todo"))
 
 # ---------------- UPDATE TASK ---------------- #
-@app.route("/update_task/<int:task_id>", methods=["POST", "GET"])
+@app.route("/update/<int:task_id>", methods=["GET", "POST"])
 def update_task(task_id):
     if 'name' not in session:
         return redirect(url_for('index'))
-    
-    task = Task.query.get(task_id)
-    
-    if not task or task.user_name != session['name']:
-        return redirect(url_for("todo"))
-    
+
+    task = Task.query.get_or_404(task_id)
+
+    # Only allow owner to update
+    if task.user_name != session['name']:
+        return "Unauthorized"
+
     if request.method == "POST":
-        # Update task data from form inputs
-        task.task_name = request.form.get("task_name", task.task_name)
-        task.status = request.form.get("status", task.status)
-        task.assignee = request.form.get("assignee", task.assignee)
-        task.due_date = request.form.get("due_date", task.due_date)
-        task.priority = request.form.get("priority", task.priority)
-        task.task_type = request.form.get("task_type", task.task_type)
-        task.description = request.form.get("description", task.description)
+        task.task_name = request.form["task_name"]
+        task.status = request.form["status"]
+        task.assignee = request.form["assignee"]
+        task.due_date = request.form["due_date"]
+        task.priority = request.form["priority"]
+        task.task_type = request.form["task_type"]
+        task.description = request.form["description"]
 
         db.session.commit()
-        return redirect(url_for("todo"))
-    
-    # For GET request, show a simple edit page (optional)
-    return render_template("update_task.html", task=task)
+        return redirect(url_for('todo'))
 
-
+    return render_template("update.html", task=task)
 
 # ---------------- LOGOUT ---------------- #
 @app.route('/logout')

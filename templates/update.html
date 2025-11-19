@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Task</title>
+    <link rel="stylesheet" type="text/css" href="/static/update_style.css">
+</head>
+
+<body>
+
+    <h1 class="title">Update Task</h1>
+
+    <form method="POST">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Task Name</th>
+                    <th>Status</th>
+                    <th>Assignee</th>
+                    <th>Due Date</th>
+                    <th>Priority</th>
+                    <th>Task Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td><input type="text" name="task_name" value="{{ task.task_name }}" required id="task"></td>
+
+                    <td>
+                        <select name="status" id="task">
+                            <option value="Not Started" {% if task.status=='Not Started' %}selected{% endif %}>Not Started</option>
+                            <option value="In Progress" {% if task.status=='In Progress' %}selected{% endif %}>In Progress</option>
+                            <option value="Completed" {% if task.status=='Completed' %}selected{% endif %}>Completed</option>
+                        </select>
+                    </td>
+
+                    <td><input type="text" name="assignee" value="{{ task.assignee }}" id="task"></td>
+
+                    <td><input type="date" name="due_date" value="{{ task.due_date }}" id="task"></td>
+
+                    <td>
+                        <select name="priority" id="task">
+                            <option value="Low" {% if task.priority=='Low' %}selected{% endif %}>Low</option>
+                            <option value="Medium" {% if task.priority=='Medium' %}selected{% endif %}>Medium</option>
+                            <option value="High" {% if task.priority=='High' %}selected{% endif %}>High</option>
+                        </select>
+                    </td>
+
+                    <td>
+                        <select name="task_type" id="task">
+                            <option value="">Select Type</option>
+                            <option value="Study" {% if task.task_type=='Study' %}selected{% endif %}>Study</option>
+                            <option value="Work" {% if task.task_type=='Work' %}selected{% endif %}>Work</option>
+                            <option value="Personal" {% if task.task_type=='Personal' %}selected{% endif %}>Personal</option>
+                            <option value="Shopping" {% if task.task_type=='Shopping' %}selected{% endif %}>Shopping</option>
+                            <option value="Others" {% if task.task_type=='Others' %}selected{% endif %}>Others</option>
+                        </select>
+                    </td>
+
+                    <td><input type="text" name="description" value="{{ task.description }}" id="task"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="btn-box">
+            <button type="submit" class="btn-save">Save Changes</button>
+            <a href="{{ url_for('todo') }}" class="btn-cancel">Cancel</a>
+        </div>
+
+    </form>
+
+</body>
+</html>
